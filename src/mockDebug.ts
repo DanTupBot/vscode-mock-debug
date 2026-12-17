@@ -241,16 +241,14 @@ export class MockDebugSession extends LoggingDebugSession {
 
 	protected async disconnectRequest(response: DebugProtocol.DisconnectResponse, args: DebugProtocol.DisconnectArguments, request?: DebugProtocol.Request): Promise<void> {
 		this.sendEvent(new OutputEvent(`disconnectRequest suspend: ${args.suspendDebuggee}, terminate: ${args.terminateDebuggee}\r\n`));
-		await this.delay(100);
+		await this.delay(500);
 		this.sendResponse(response);
 	}
 
 	protected async terminateRequest(response: DebugProtocol.TerminateResponse, args: DebugProtocol.TerminateArguments, request?: DebugProtocol.Request): Promise<void> {
 		this.sendEvent(new OutputEvent(`terminateRequest\r\n`));
-		await this.delay(100);
-		this.sendEvent(new TerminatedEvent());
-		await this.delay(100);
 		this.sendResponse(response);
+		this.sendEvent(new TerminatedEvent());
 	}
 
 	private delay(ms: number) {
